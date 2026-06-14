@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter For You 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              CANVAS BACKGROUNDS               -->
+  <!-- ══════════════════════════════════════════════ -->
+  <canvas id="bgCanvas"></canvas>
+  <div id="mouseTrail"></div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              FLOATING UI BUTTONS              -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div class="float-controls" id="floatControls">
+    <button class="ctrl-btn" id="musicBtn" title="Toggle Music">🎵</button>
+    <button class="ctrl-btn" id="themeBtn" title="Toggle Theme">🌙</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              PIN LOCK SCREEN                  -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="lockScreen" class="screen active">
+    <div class="lock-glow"></div>
+    <div class="lock-card">
+      <div class="lock-icon">💌</div>
+      <h1 class="lock-title">A Secret Letter Awaits</h1>
+      <p class="lock-sub">Enter the PIN to unlock your surprise</p>
+
+      <div class="pin-display">
+        <span class="pin-dot" id="d1"></span>
+        <span class="pin-dot" id="d2"></span>
+        <span class="pin-dot" id="d3"></span>
+      </div>
+
+      <!-- Heart-shaped keypad -->
+      <div class="keypad">
+        <div class="keypad-row">
+          <button class="key" data-num="1">1</button>
+          <button class="key" data-num="2">2</button>
+          <button class="key" data-num="3">3</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key" data-num="4">4</button>
+          <button class="key" data-num="5">5</button>
+          <button class="key" data-num="6">6</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key" data-num="7">7</button>
+          <button class="key" data-num="8">8</button>
+          <button class="key" data-num="9">9</button>
+        </div>
+        <div class="keypad-row">
+          <button class="key key-clear" data-action="clear">✕</button>
+          <button class="key" data-num="0">0</button>
+          <button class="key key-heart" data-action="submit">❤️</button>
+        </div>
+      </div>
+
+      <p class="pin-error" id="pinError"></p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--            ENVELOPE SCREEN                    -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="envelopeScreen" class="screen">
+    <div class="env-wrapper">
+      <h2 class="env-heading">You have a special letter 💌</h2>
+      <div class="envelope" id="envelope">
+        <!-- Envelope flap -->
+        <div class="env-flap" id="envFlap">
+          <div class="env-flap-inner"></div>
+        </div>
+        <!-- Letter inside -->
+        <div class="env-body">
+          <div class="env-seal" id="envSeal">❤️</div>
+          <div class="env-letter" id="envLetter">
+            <p>For You,<br/>with Love 💕</p>
+          </div>
+        </div>
+      </div>
+      <button class="open-btn" id="openEnvBtn">Open Letter 💌</button>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--              MAIN LOVE LETTER                 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <section id="mainContent" class="screen">
+
+    <!-- ─── Hero / Love Letter ─── -->
+    <div class="section hero-section">
+      <div class="hero-sparkles" id="heroSparkles"></div>
+      <div class="letter-paper">
+        <div class="letter-header">
+          <span class="letter-ornament">✦</span>
+          <h2 class="letter-title">To the Most Beautiful Girl</h2>
+          <span class="letter-ornament">✦</span>
+        </div>
+        <div class="letter-body" id="letterBody">
+          <!-- Messages typed in by JS -->
+        </div>
+        <div class="letter-signature">With all my heart, always ❤️</div>
+      </div>
+    </div>
+
+    <!-- ─── Compliment Cards ─── -->
+    <div class="section">
+      <h2 class="section-title">You Are…</h2>
+      <div class="cards-grid" id="complimentCards">
+        <!-- Cards inserted by JS -->
+      </div>
+    </div>
+
+    <!-- ─── Reasons Why You're Amazing ─── -->
+    <div class="section">
+      <h2 class="section-title">50 Reasons You're Amazing ✨</h2>
+      <div class="reasons-grid" id="reasonsGrid">
+        <!-- Reasons inserted by JS -->
+      </div>
+    </div>
+
+    <!-- ─── Photo Gallery ─── -->
+    <div class="section">
+      <h2 class="section-title">Cute Little Moments 🐾</h2>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Polaroids inserted by JS -->
+      </div>
+    </div>
+
+    <!-- ─── Slideshow ─── -->
+    <div class="section">
+      <h2 class="section-title">A Little Something to Smile About 🌸</h2>
+      <div class="slideshow-wrapper">
+        <div class="slideshow" id="slideshow">
+          <!-- Slides inserted by JS -->
+        </div>
+        <button class="slide-nav slide-prev" id="slidePrev">❤</button>
+        <button class="slide-nav slide-next" id="slideNext">❤</button>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+    </div>
+
+    <!-- ─── Memory Lane ─── -->
+    <div class="section">
+      <h2 class="section-title">Memory Lane 🌷</h2>
+      <div class="timeline" id="timeline">
+        <!-- Timeline items inserted by JS -->
+      </div>
+    </div>
+
+    <!-- ─── Giant Heart ─── -->
+    <div class="section heart-section">
+      <div class="giant-heart">
+        <div class="giant-heart-text">
+          <p>Thank you for being you ❤️</p>
+          <p class="heart-sub">You deserve happiness, love, and all the beautiful things life has to offer.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Surprise Button ─── -->
+    <div class="section center-section">
+      <button class="surprise-btn" id="surpriseBtn">Open Another Surprise ❤️</button>
+    </div>
+
+    <!-- ─── End Screen ─── -->
+    <div class="section end-section" id="endSection">
+      <div class="end-content">
+        <div class="end-pets" id="endPets">
+          <span class="pet-icon">🐶</span>
+          <span class="pet-icon">🐱</span>
+          <span class="pet-icon">🐾</span>
+        </div>
+        <h2 class="end-title">I hope this made you smile 😊❤️</h2>
+        <p class="end-sub">You are one of a kind, and the world is better with you in it.</p>
+        <div class="end-hearts" id="endHearts"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--            SURPRISE OVERLAY                   -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="surpriseOverlay" class="surprise-overlay hidden">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="surprise-message">
+      <div class="surprise-emoji">✨❤️✨</div>
+      <h2 class="surprise-title">You're the cutest girl in my universe</h2>
+      <p class="surprise-sub">No matter how many stars fill the sky,<br/>none of them shine brighter than you.</p>
+      <button class="surprise-close" id="surpriseClose">Close 💕</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════ -->
+  <!--            CONFETTI CONTAINER                 -->
+  <!-- ══════════════════════════════════════════════ -->
+  <div id="confettiContainer"></div>
+
+  <!-- Hidden audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
